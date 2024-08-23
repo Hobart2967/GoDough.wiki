@@ -1,6 +1,6 @@
 ## Enabling AppHost Configure Service override
 
-To add services to the dependency container, add a `ConfiugureServices` method to your AppHost class:
+To add services to the dependency container, add a `ConfigureServices` method to your AppHost class:
 
 ```cs
 public class GwenAppHost : AppHost {
