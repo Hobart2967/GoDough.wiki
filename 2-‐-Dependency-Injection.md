@@ -60,3 +60,27 @@ public partial class MyNode : Node {
 }
 ```
 
+## Using Service Factories
+## Registering Service Factories
+
+1. Call `services.AddFactory` with the Class Type to created inside `AppHost.ConfigureServices`
+    ```cs
+    services.AddFactory<ListItem>()
+    ```
+2. Inject the factory and use it
+    ```cs
+    using GoDough.Composition.Attributes;
+    using GoDough.Composition.Extensions;
+
+    public partial class MyNode : Node {
+      // Add [Inject] property to any injected service
+      [Inject]
+      public Factory<ListItem> ListItemFactory { get; set; }
+
+      public override void _Ready() {
+        this.WireNode(); // Always call WireNode to make sure that the dependencies are loaded.
+
+        var listItem = this.ListItemFactory.Create();
+      }
+    }
+    ```
