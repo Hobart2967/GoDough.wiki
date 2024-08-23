@@ -19,19 +19,19 @@ As a central entry point, GoDough needs an AppHost, tailored right to your needs
 This is also considered as the AppHost that you may know from .NET Core Rest services:
 
 ```cs
-    using Godot;
-    using GoDough.Composition.Extensions;
-    using GoDough.Runtime;
-    using GoDough.Runtime.LivecycleHooks;
-    using Microsoft.Extensions.DependencyInjection;
+using Godot;
+using GoDough.Composition.Extensions;
+using GoDough.Runtime;
+using GoDough.Runtime.LivecycleHooks;
+using Microsoft.Extensions.DependencyInjection;
 
-    public class GwenAppHost : AppHost {
-      #region Ctor
-      public GwenAppHost(Node autoLoadNode)
-        : base(autoLoadNode) { }
-      #endregion
-    }
-    ```
+public class GwenAppHost : AppHost {
+  #region Ctor
+  public GwenAppHost(Node autoLoadNode)
+    : base(autoLoadNode) { }
+  #endregion
+}
+```
 
 During your implementations, this class is enriched with basic bootup information, like services in your dependency container and many more.
 
@@ -47,33 +47,39 @@ This script is loaded upon start of your game project. Modify the script so that
 ```cs
 using Godot;
 
-      public partial class AppHostLoader : Node {
-        #region Properties
-        public GwenAppHost AppHost { get; private set; }
-        #endregion
+public partial class AppHostLoader : Node
+{
+  #region Properties
+  public GwenAppHost AppHost { get; private set; }
+  #endregion
 
-        #region Ctor
-        public AppHostLoader() {
-          this.AppHost = new GwenAppHost(this);
-        }
-        #endregion
+  #region Ctor
+  public AppHostLoader()
+  {
+    this.AppHost = new GwenAppHost(this);
+  }
+  #endregion
 
-        #region Public Methods
-        public override void _Ready() {
-          this.AppHost.Start();
-        }
+  #region Public Methods
+  public override void _Ready()
+  {
+    this.AppHost.Start();
+  }
 
-        public override void _Process(double delta) {
-          this.AppHost.Process(delta);
-        }
+  public override void _Process(double delta)
+  {
+    this.AppHost.Process(delta);
+  }
 
-        public override void _PhysicsProcess(double delta) {
-          this.AppHost.PhysicsProcess(delta);
-        }
+  public override void _PhysicsProcess(double delta)
+  {
+    this.AppHost.PhysicsProcess(delta);
+  }
 
-        public override void _Input(InputEvent ev) {
-          this.AppHost.PhysicsProcess(delta);
-        }
-        #endregion
-      }
-      ```
+  public override void _Input(InputEvent ev)
+  {
+    this.AppHost.PhysicsProcess(delta);
+  }
+  #endregion
+}
+```
