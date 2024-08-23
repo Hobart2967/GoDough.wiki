@@ -47,3 +47,42 @@ Using GoDough, you can bind child nodes in an easy way, instead of always have t
       }
     }
     ```
+
+## Binding a Node to another class
+
+You can also use child classes to wrap away view controls from your actual node script.
+
+1. Create class containing properties for child nodes with a unique name:
+
+```csharp
+using Godot;
+using GoDough.Visuals;
+using GoDough.Visuals.Attributes;
+
+public class ViewBindingClass {
+  [UniqueNode]
+  public LineEdit MyTextBox { get; set; }
+}
+```
+
+2. Use `BindToViewModel` extension method at a place where you have access to the desired node, while passing the `ViewBindingClass`  instance as a parameter:
+
+```csharp
+using Godot;
+using GoDough.Visuals;
+using GoDough.Visuals.Attributes;
+
+public partial class MyPopup : Panel {
+
+  public override void _Ready() {
+    var viewBindings = new ViewBindingClass();
+
+    this.BindToViewModel(viewBindings);
+
+    viewBindings.MyTextBox.Text = "Blub";
+  }
+
+}
+```
+
+This way, you can separate the viewmodel from its view connection.
