@@ -21,3 +21,23 @@ public class GwenAppHost : AppHost {
 }
 ```
 
+## Using services in Node Scripts
+
+Regardless of the type of node, you can inject services inside your nodes. The mechanism behind the injection is purely available through `Property Injection`, as Godot reserves the constructors of the node classes for itself. Also, you need to make sure to have called the `WireNode` extension method to have our AppHost pick up the node for injecting all the properties.
+
+To use this, just add an `[Inject]` attribute to your properties:
+```cs
+using GoDough.Composition.Attributes;
+using GoDough.Composition.Extensions;
+
+public partial class MyNode : Node {
+  // Add [Inject] property to any injected service
+  [Inject]
+  public MyService Logger { get; set; }
+  
+  public override void _Ready() {
+    this.WireNode(); // Always call WireNode to make sure that the dependencies are loaded.
+  }
+}
+```
+
