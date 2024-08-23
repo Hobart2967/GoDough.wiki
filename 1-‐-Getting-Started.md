@@ -1,3 +1,9 @@
+- [Configuring your Godot project](#configuring-your-godot-project)
+  - [Draw a reference to the library](#draw-a-reference-to-the-library)
+  - [Create AppHost Base class](#create-apphost-base-class)
+  - [Create an Autoload Script for initializing the GoDough AppHost](#create-an-autoload-script-for-initializing-the-godough-apphost)
+  - [Accessing the AppHost node within one of your services](#accessing-the-apphost-node-within-one-of-your-services)
+
 ## Configuring your Godot project
 
 ### Draw a reference to the library
@@ -25,9 +31,9 @@ using GoDough.Runtime;
 using GoDough.Runtime.LivecycleHooks;
 using Microsoft.Extensions.DependencyInjection;
 
-public class GwenAppHost : AppHost {
+public class GameAppHost : AppHost {
   #region Ctor
-  public GwenAppHost(Node autoLoadNode)
+  public GameAppHost(Node autoLoadNode)
     : base(autoLoadNode) { }
   #endregion
 }
@@ -50,13 +56,13 @@ using Godot;
 public partial class AppHostLoader : Node
 {
   #region Properties
-  public GwenAppHost AppHost { get; private set; }
+  public GameAppHost AppHost { get; private set; }
   #endregion
 
   #region Ctor
   public AppHostLoader()
   {
-    this.AppHost = new GwenAppHost(this);
+    this.AppHost = new GameAppHost(this);
   }
   #endregion
 
@@ -83,3 +89,7 @@ public partial class AppHostLoader : Node
   #endregion
 }
 ```
+
+### Accessing the AppHost node within one of your services
+
+If you want to access the AppHost Node, you can simply inject `IAppHostNodeProvider` and use its `GetNode()` method.

@@ -1,9 +1,15 @@
+- [Enabling AppHost Configure Service override](#enabling-apphost-configure-service-override)
+- [Adding services to the container](#adding-services-to-the-container)
+- [Using services in Node Scripts](#using-services-in-node-scripts)
+- [Using Service Factories](#using-service-factories)
+- [Mapping a service as singleton](#mapping-a-service-as-singleton)
+
 ## Enabling AppHost Configure Service override
 
 To add services to the dependency container, add a `ConfigureServices` method to your AppHost class:
 
 ```cs
-public class GwenAppHost : AppHost {
+public class GameAppHost : AppHost {
   // ...
 
   public override void ConfigureServices(IServiceCollection services)
@@ -21,8 +27,8 @@ public class GwenAppHost : AppHost {
 
 To add services to the container, modify the `ConfigureServices` method of your AppHost in the following way:
 
-```
-public class GwenAppHost : AppHost {
+```cs
+public class GameAppHost : AppHost {
   // ...
 
   public override void ConfigureServices(IServiceCollection services)
@@ -53,7 +59,7 @@ public partial class MyNode : Node {
   // Add [Inject] property to any injected service
   [Inject]
   public MyService Logger { get; set; }
-  
+
   public override void _Ready() {
     this.WireNode(); // Always call WireNode to make sure that the dependencies are loaded.
   }
@@ -83,3 +89,25 @@ public partial class MyNode : Node {
       }
     }
     ```
+
+## Mapping a service as singleton
+
+By default, services configured as mapped services are not hold as singleton within your dependency container. To enforce singleton mode for your service instance, you can use the `MapSingleton` method:
+
+```cs
+public class GameAppHost : AppHost {
+  // ...
+
+  public override void ConfigureServices(IServiceCollection services)
+  {
+    // ...
+
+    // Add MyService to the dependency container.
+    services
+      .MapSingleton<IBootstrapper, UserBootstrapper>()
+      .MapSingleton<IBootstrapper, GameDataBootstrapper>();
+  }
+}
+```
+
+This way, both `UserBootstrapper` and `GameDataBootstrapper` would be resolved as singleton instance when requiring `IBootstrapper`s.

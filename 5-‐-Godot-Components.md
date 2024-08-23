@@ -1,3 +1,9 @@
+- [What are components?](#what-are-components)
+- [Registering the global component factory](#registering-the-global-component-factory)
+  - [Create a component definition](#create-a-component-definition)
+  - [Registering the component](#registering-the-component)
+  - [Creating an instance of the component](#creating-an-instance-of-the-component)
+
 ## What are components?
 
 GoDough supports you when you would like to follow a component based architecture. It actually provides shortcuts to create components of your view control compositions and instantiate them as you need then.
@@ -26,9 +32,8 @@ When you then also define the `[UniqueNode]` Attributes for all view controls yo
 using Godot;
 using GoDough.Visuals.Attributes;
 using GoDough.Visuals.Components;
-using Gwen.Network.Models.Character;
 
-namespace Gwen.Client.Scenes.CharacterList {
+namespace Game.Client.Scenes.CharacterList {
   [SceneBinding("res://prefabs/my-component.tscn")]
   public class MyComponent : Component<Camera3D> { // Make sure to set the correct root type as generic, otherwise set "Node".
     [UniqueNode]

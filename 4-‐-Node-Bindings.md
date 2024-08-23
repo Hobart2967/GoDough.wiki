@@ -1,3 +1,8 @@
+- [Introduction](#introduction)
+- [Using property name as node name.](#using-property-name-as-node-name)
+- [Using a different property name than the node's name.](#using-a-different-property-name-than-the-nodes-name)
+- [Binding a Node to another class](#binding-a-node-to-another-class)
+
 ## Introduction
 Using GoDough, you can bind child nodes in an easy way, instead of always have to request them via "GetNode".
 
