@@ -1,6 +1,6 @@
 ## Adding Logger to Nodes
 
-You can use the logging capabilities from `Microsoft.Extensions.Logging` inside your Godot Node Scripts. To do so, inject a ILogger<T> interface into your node. Then you can create logging as you would like to!
+You can use the logging capabilities from `Microsoft.Extensions.Logging` inside your Godot Node Scripts. To do so, inject a `ILogger<T>` interface into your node. Then you can create logging as you would like to!
 
 ```cs
 using Microsoft.Extensions.Logging;
