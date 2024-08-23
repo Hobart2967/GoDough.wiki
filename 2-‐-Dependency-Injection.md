@@ -10,6 +10,24 @@ public class GwenAppHost : AppHost {
   {
     // Call base.ConfigureServices to not loose any basic functionality
     base.ConfigureServices(services);
+  }
+
+  // ...
+
+}
+```
+
+## Adding services to the container
+
+To add services to the container, modify the `ConfigureServices` method of your AppHost in the following way:
+
+```
+public class GwenAppHost : AppHost {
+  // ...
+
+  public override void ConfigureServices(IServiceCollection services)
+  {
+    // ...
 
     // Add MyService to the dependency container.
     services
@@ -20,6 +38,7 @@ public class GwenAppHost : AppHost {
 
 }
 ```
+
 
 ## Using services in Node Scripts
 
