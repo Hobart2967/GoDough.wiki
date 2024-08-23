@@ -61,7 +61,6 @@ public partial class MyNode : Node {
 ```
 
 ## Using Service Factories
-## Registering Service Factories
 
 1. Call `services.AddFactory` with the Class Type to created inside `AppHost.ConfigureServices`
     ```cs
